@@ -16,6 +16,6 @@
     <source media="(max-width: 1119px) and (prefers-color-scheme: dark)" srcset="./art/medium-dark.svg">
     <source media="(max-width: 1119px)" srcset="./art/medium.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./art/wide-dark.svg">
-    <img width="100%" src="./art/wide.svg" alt="1,174 GitHub contributions on 68 active days in 2026. 15 public repositories. Peak week: 288 contributions, Oct 4–10.">
+    <img width="100%" src="./art/wide.svg" alt="1,175 GitHub contributions on 68 active days in 2026. 15 public repositories. Peak week: 288 contributions, Oct 4–10.">
   </picture>
 </a>
