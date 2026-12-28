@@ -33,5 +33,5 @@ jobs:
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh GitHub activity'
+          git commit -m 'chore: update GitHub activity'
           git push origin HEAD:main
