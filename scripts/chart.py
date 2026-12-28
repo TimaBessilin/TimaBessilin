@@ -98,14 +98,16 @@ class Activity:
 
 
 class Canvas:
-    def __init__(self, width, height, background, summary):
+    def __init__(self, width, height, summary):
         self.parts = [
             (
                 f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
                 f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="summary">'
                 f'<title id="summary">{summary}</title>'
             ),
-            f'<rect width="{width}" height="{height}" rx="10" fill="{background}"/>',
+            # The embedded SVG inherits the color scheme of GitHub's page.
+            '<style>@media (prefers-color-scheme: dark) { #panel { fill: #0c1224; } }</style>',
+            f'<rect id="panel" width="{width}" height="{height}" rx="10" fill="#111a39"/>',
         ]
 
     def rect(self, x, y, width, height, color, radius=0):
@@ -172,13 +174,13 @@ class Canvas:
                 self.rect(left, y - offset - 0.8, width, 0.94, "#101934")
 
 
-def render(data, size, dark):
+def render(data, size):
     def pick(small, medium, wide):
         return {"small": small, "medium": medium, "wide": wide}[size]
 
     small = size == "small"
     w, h, margin = pick((340, 225, 16), (630, 180, 22), (846, 186, 27))
-    svg = Canvas(w, h, "#0c1224" if dark else "#111a39", data.summary)
+    svg = Canvas(w, h, data.summary)
     step = (w - 2 * margin) / len(data.weeks)
 
     def center(i):

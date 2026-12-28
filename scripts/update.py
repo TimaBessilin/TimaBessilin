@@ -61,8 +61,8 @@ def readme(text, activity):
         r'<a href="https://github.com/[^"]+">', f'<a href="{url}">', text
     )
     text, labels = re.subn(
-        r'src="\./art/wide\.svg" alt="[^"]+"',
-        f'src="./art/wide.svg" alt="{activity.summary}"',
+        r'src="\./art/activity-wide\.svg" alt="[^"]+"',
+        f'src="./art/activity-wide.svg" alt="{activity.summary}"',
         text,
     )
     if links != 1 or labels != 1:
@@ -76,9 +76,7 @@ def main():
     path = ROOT / "README.md"
     outputs = {path: readme(path.read_text(), activity)}
     for size in ("small", "medium", "wide"):
-        for dark in (False, True):
-            name = size + ("-dark" if dark else "") + ".svg"
-            outputs[ROOT / "art" / name] = render(activity, size, dark)
+        outputs[ROOT / "art" / f"activity-{size}.svg"] = render(activity, size)
     # Validate the complete calendar and finish all rendering before writing.
     for path, content in outputs.items():
         if not path.exists() or path.read_text() != content:

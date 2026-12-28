@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="846" height="186" viewBox="0 0 846 186" role="img" aria-labelledby="summary"><title id="summary">1,176 GitHub contributions on 68 active days in 2026. 15 public repositories. Peak week: 288 contributions, Oct 4–10.</title>
-<rect width="846" height="186" rx="10" fill="#0c1224"/>
+<style>@media (prefers-color-scheme: dark) { #panel { fill: #0c1224; } }</style>
+<rect id="panel" width="846" height="186" rx="10" fill="#111a39"/>
 <rect x="29.99" y="153.40" width="8.97" height="1.20" rx="0.6" fill="#7381a1"/>
 <rect x="44.93" y="153.40" width="8.97" height="1.20" rx="0.6" fill="#7381a1"/>
 <rect x="59.88" y="153.40" width="8.97" height="1.20" rx="0.6" fill="#7381a1"/>
