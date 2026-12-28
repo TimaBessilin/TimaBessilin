@@ -17,3 +17,12 @@
   </picture>
 </a>
 </p>
+
+<details>
+<summary>License</summary>
+
+The [MIT License](./LICENSE) covers the chart generator code only. It excludes my profile design, illustrations, intro and generated SVGs.
+
+Font materials, including the glyphs in [lettering.json](./scripts/lettering.json), retain their [SIL OFL 1.1 terms](./scripts/OFL.txt).
+
+</details>
