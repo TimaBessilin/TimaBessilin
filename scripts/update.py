@@ -1,15 +1,16 @@
-"""Refresh the year-to-date profile using GitHub CLI and the Python standard library."""
+"""Refresh the profile chart for a fixed calendar year using GitHub CLI."""
 
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import date
 from pathlib import Path
 
 from chart import Activity, render
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "TimaBessilin"
+PROFILE_YEAR = 2026
 QUERY = """
 query($login: String!, $start: DateTime!, $end: DateTime!) {
   user(login: $login) {
@@ -31,8 +32,8 @@ def api(*args):
     return json.loads(result.stdout)
 
 
-def fetch(now):
-    year = now.year
+def fetch(year):
+    year_end = date(year, 12, 31)
     response = api(
         "graphql",
         "-f",
@@ -42,7 +43,7 @@ def fetch(now):
         "-f",
         f"start={year}-01-01T00:00:00Z",
         "-f",
-        f"end={now.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+        f"end={year_end.isoformat()}T23:59:59Z",
     )
     if response.get("errors"):
         raise ValueError("GitHub returned an incomplete GraphQL response")
@@ -50,7 +51,7 @@ def fetch(now):
         "contributionCalendar"
     ]
     repos = api(f"users/{OWNER}", "--jq", ".public_repos")
-    return Activity(now.date(), calendar, repos)
+    return Activity(year_end, calendar, repos)
 
 
 def readme(text, activity):
@@ -71,7 +72,7 @@ def readme(text, activity):
 
 
 def main():
-    activity = fetch(datetime.now(timezone.utc))
+    activity = fetch(PROFILE_YEAR)
     print(activity.summary)
     path = ROOT / "README.md"
     outputs = {path: readme(path.read_text(), activity)}
