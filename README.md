@@ -9,11 +9,11 @@
 </p>
 
 <p>
-<a href="https://github.com/TimaBessilin?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">
+<a href="https://github.com/TimaBessilin?tab=overview&amp;from=2027-01-01&amp;to=2027-12-31">
   <picture>
     <source media="(max-width: 539px)" srcset="./art/activity-small.svg">
     <source media="(max-width: 1119px)" srcset="./art/activity-medium.svg">
-    <img width="100%" src="./art/activity-wide.svg" alt="1,353 GitHub contributions on 173 active days in 2026. 15 public repositories. Peak week: 289 contributions, Oct 4–10.">
+    <img width="100%" src="./art/activity-wide.svg" alt="0 GitHub contributions on 0 active days in 2027. 15 public repositories.">
   </picture>
 </a>
 </p>
